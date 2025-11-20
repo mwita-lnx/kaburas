@@ -160,13 +160,33 @@ export default function DashboardPage() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8">
           <h1 className="text-4xl font-black text-black mb-2">
             Welcome back, {user.first_name}! 👋
           </h1>
           <p className="text-gray-600">
             Manage your business modules and track your progress
           </p>
+        </div>
+
+        {/* Quick Stats Section - Moved to top */}
+        <div className="mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-black p-6 rounded-xl border-2 border-orange-500/30 shadow-lg hover:border-orange-500 transition-all">
+            <div className="text-orange-500 text-sm font-bold mb-2">Active Modules</div>
+            <div className="text-4xl font-black text-white">{activeModules.length}</div>
+          </div>
+
+          <div className="bg-black p-6 rounded-xl border-2 border-blue-500/30 shadow-lg hover:border-blue-500 transition-all">
+            <div className="text-blue-400 text-sm font-bold mb-2">Available Modules</div>
+            <div className="text-4xl font-black text-white">{ALL_MODULES.length - activeModules.length}</div>
+          </div>
+
+          <div className="bg-black p-6 rounded-xl border-2 border-purple-500/30 shadow-lg hover:border-purple-500 transition-all">
+            <div className="text-purple-400 text-sm font-bold mb-2">Total Features</div>
+            <div className="text-4xl font-black text-white">
+              {ALL_MODULES.filter(m => activeModules.includes(m.id)).reduce((acc, m) => acc + m.features.length, 0)}
+            </div>
+          </div>
         </div>
 
         {/* Active Modules Section */}
@@ -268,26 +288,6 @@ export default function DashboardPage() {
             </div>
           </div>
         )}
-
-        {/* Quick Stats Section */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-orange-500/20 to-orange-600/20 p-6 rounded-xl border-2 border-orange-500/30 shadow-lg">
-            <div className="text-orange-600 text-sm font-bold mb-2">Active Modules</div>
-            <div className="text-4xl font-black text-black">{activeModules.length}</div>
-          </div>
-
-          <div className="bg-gradient-to-br from-blue-500/20 to-blue-600/20 p-6 rounded-xl border-2 border-blue-500/30 shadow-lg">
-            <div className="text-blue-600 text-sm font-bold mb-2">Available Modules</div>
-            <div className="text-4xl font-black text-black">{ALL_MODULES.length - activeModules.length}</div>
-          </div>
-
-          <div className="bg-gradient-to-br from-purple-500/20 to-purple-600/20 p-6 rounded-xl border-2 border-purple-500/30 shadow-lg">
-            <div className="text-purple-600 text-sm font-bold mb-2">Total Features</div>
-            <div className="text-4xl font-black text-black">
-              {ALL_MODULES.filter(m => activeModules.includes(m.id)).reduce((acc, m) => acc + m.features.length, 0)}
-            </div>
-          </div>
-        </div>
       </main>
     </div>
   );

@@ -145,6 +145,304 @@ class ApiClient {
       method: 'GET',
     });
   }
+
+  // ============================================
+  // DAIRY MODULE ENDPOINTS
+  // ============================================
+
+  // Cow Management
+  async getDairyCows() {
+    return this.request('/dairy/cows', {
+      method: 'GET',
+    });
+  }
+
+  async addDairyCow(cowData: any) {
+    return this.request('/dairy/cows', {
+      method: 'POST',
+      body: JSON.stringify(cowData),
+    });
+  }
+
+  async updateDairyCow(cowId: string, cowData: any) {
+    return this.request(`/dairy/cows/${cowId}`, {
+      method: 'PUT',
+      body: JSON.stringify(cowData),
+    });
+  }
+
+  // Production Tracking
+  async getDairyProduction(days: number = 7) {
+    return this.request(`/dairy/production?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async recordDairyProduction(productionData: any) {
+    return this.request('/dairy/production', {
+      method: 'POST',
+      body: JSON.stringify(productionData),
+    });
+  }
+
+  async updateDairyProduction(productionId: string, productionData: any) {
+    return this.request(`/dairy/production/${productionId}`, {
+      method: 'PUT',
+      body: JSON.stringify(productionData),
+    });
+  }
+
+  // Analytics
+  async getDairyAnalytics(days: number = 30) {
+    return this.request(`/dairy/analytics?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async getDairyDashboard() {
+    return this.request('/dairy/dashboard', {
+      method: 'GET',
+    });
+  }
+
+  // ============================================
+  // RETAIL MODULE ENDPOINTS
+  // ============================================
+
+  // Inventory Management
+  async getRetailInventory() {
+    return this.request('/retail/inventory', {
+      method: 'GET',
+    });
+  }
+
+  async addRetailProduct(productData: any) {
+    return this.request('/retail/inventory', {
+      method: 'POST',
+      body: JSON.stringify(productData),
+    });
+  }
+
+  async updateRetailProduct(productId: string, productData: any) {
+    return this.request(`/retail/inventory/${productId}`, {
+      method: 'PUT',
+      body: JSON.stringify(productData),
+    });
+  }
+
+  // Sales Management
+  async getRetailSales(days: number = 7) {
+    return this.request(`/retail/sales?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async recordRetailSale(saleData: any) {
+    return this.request('/retail/sales', {
+      method: 'POST',
+      body: JSON.stringify(saleData),
+    });
+  }
+
+  // Customer Management
+  async getRetailCustomers() {
+    return this.request('/retail/customers', {
+      method: 'GET',
+    });
+  }
+
+  async addRetailCustomer(customerData: any) {
+    return this.request('/retail/customers', {
+      method: 'POST',
+      body: JSON.stringify(customerData),
+    });
+  }
+
+  async recordRetailPayment(customerId: string, paymentData: any) {
+    return this.request(`/retail/customers/${customerId}/payment`, {
+      method: 'POST',
+      body: JSON.stringify(paymentData),
+    });
+  }
+
+  // Analytics
+  async getRetailAnalytics(days: number = 30) {
+    return this.request(`/retail/analytics?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async getRetailDashboard() {
+    return this.request('/retail/dashboard', {
+      method: 'GET',
+    });
+  }
+
+  // ============================================
+  // MAMA MBOGA MODULE ENDPOINTS
+  // ============================================
+
+  // Purchase Management
+  async getMbogaPurchases(days: number = 7) {
+    return this.request(`/mboga/purchases?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async recordMbogaPurchase(purchaseData: any) {
+    return this.request('/mboga/purchases', {
+      method: 'POST',
+      body: JSON.stringify(purchaseData),
+    });
+  }
+
+  async updateMbogaPurchase(purchaseId: string, purchaseData: any) {
+    return this.request(`/mboga/purchases/${purchaseId}`, {
+      method: 'PUT',
+      body: JSON.stringify(purchaseData),
+    });
+  }
+
+  // Sales Management
+  async getMbogaSales(days: number = 7) {
+    return this.request(`/mboga/sales?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async recordMbogaSale(saleData: any) {
+    return this.request('/mboga/sales', {
+      method: 'POST',
+      body: JSON.stringify(saleData),
+    });
+  }
+
+  // Wastage Tracking
+  async getMbogaWastage(days: number = 7) {
+    return this.request(`/mboga/wastage?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async recordMbogaWastage(wastageData: any) {
+    return this.request('/mboga/wastage', {
+      method: 'POST',
+      body: JSON.stringify(wastageData),
+    });
+  }
+
+  // Inventory & Analytics
+  async getMbogaInventory() {
+    return this.request('/mboga/inventory', {
+      method: 'GET',
+    });
+  }
+
+  async getMbogaAnalytics(days: number = 30) {
+    return this.request(`/mboga/analytics?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async getMbogaDashboard() {
+    return this.request('/mboga/dashboard', {
+      method: 'GET',
+    });
+  }
+
+  // ============================================
+  // SALON MODULE ENDPOINTS
+  // ============================================
+
+  // Service Management
+  async getSalonServices() {
+    return this.request('/salon/services', {
+      method: 'GET',
+    });
+  }
+
+  async addSalonService(serviceData: any) {
+    return this.request('/salon/services', {
+      method: 'POST',
+      body: JSON.stringify(serviceData),
+    });
+  }
+
+  async updateSalonService(serviceId: string, serviceData: any) {
+    return this.request(`/salon/services/${serviceId}`, {
+      method: 'PUT',
+      body: JSON.stringify(serviceData),
+    });
+  }
+
+  // Appointment Management
+  async getSalonAppointments(days: number = 7) {
+    return this.request(`/salon/appointments?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async createSalonAppointment(appointmentData: any) {
+    return this.request('/salon/appointments', {
+      method: 'POST',
+      body: JSON.stringify(appointmentData),
+    });
+  }
+
+  async updateSalonAppointment(appointmentId: string, appointmentData: any) {
+    return this.request(`/salon/appointments/${appointmentId}`, {
+      method: 'PUT',
+      body: JSON.stringify(appointmentData),
+    });
+  }
+
+  // Transaction Management
+  async getSalonTransactions(days: number = 7) {
+    return this.request(`/salon/transactions?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async recordSalonTransaction(transactionData: any) {
+    return this.request('/salon/transactions', {
+      method: 'POST',
+      body: JSON.stringify(transactionData),
+    });
+  }
+
+  // Staff Management
+  async getSalonStaff() {
+    return this.request('/salon/staff', {
+      method: 'GET',
+    });
+  }
+
+  async addSalonStaff(staffData: any) {
+    return this.request('/salon/staff', {
+      method: 'POST',
+      body: JSON.stringify(staffData),
+    });
+  }
+
+  async updateSalonStaff(staffId: string, staffData: any) {
+    return this.request(`/salon/staff/${staffId}`, {
+      method: 'PUT',
+      body: JSON.stringify(staffData),
+    });
+  }
+
+  // Analytics
+  async getSalonAnalytics(days: number = 30) {
+    return this.request(`/salon/analytics?days=${days}`, {
+      method: 'GET',
+    });
+  }
+
+  async getSalonDashboard() {
+    return this.request('/salon/dashboard', {
+      method: 'GET',
+    });
+  }
 }
 
 export const api = new ApiClient();
