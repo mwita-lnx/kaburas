@@ -99,14 +99,14 @@ export default function DairyDashboard() {
   const fetchCows = async () => {
     const response = await api.getDairyCows();
     if (response.data) {
-      setCows(response.data);
+      setCows(response.data.cows || []);
     }
   };
 
   const fetchProduction = async () => {
     const response = await api.getDairyProduction(30);
     if (response.data) {
-      setProduction(response.data);
+      setProduction(response.data.records || []);
     }
   };
 

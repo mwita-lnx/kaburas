@@ -116,21 +116,21 @@ export default function MamaMbogaDashboard() {
   const fetchPurchases = async () => {
     const response = await api.getMbogaPurchases(30);
     if (response.data) {
-      setPurchases(response.data);
+      setPurchases(response.data.purchases || []);
     }
   };
 
   const fetchSales = async () => {
     const response = await api.getMbogaSales(30);
     if (response.data) {
-      setSales(response.data);
+      setSales(response.data.sales || []);
     }
   };
 
   const fetchWastage = async () => {
     const response = await api.getMbogaWastage(30);
     if (response.data) {
-      setWastage(response.data);
+      setWastage(response.data.wastage || []);
     }
   };
 

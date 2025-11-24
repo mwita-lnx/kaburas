@@ -142,28 +142,28 @@ export default function SalonDashboard() {
   const fetchServices = async () => {
     const response = await api.getSalonServices();
     if (response.data) {
-      setServices(response.data);
+      setServices(response.data.services || []);
     }
   };
 
   const fetchAppointments = async () => {
     const response = await api.getSalonAppointments(30);
     if (response.data) {
-      setAppointments(response.data);
+      setAppointments(response.data.appointments || []);
     }
   };
 
   const fetchTransactions = async () => {
     const response = await api.getSalonTransactions(30);
     if (response.data) {
-      setTransactions(response.data);
+      setTransactions(response.data.transactions || []);
     }
   };
 
   const fetchStaff = async () => {
     const response = await api.getSalonStaff();
     if (response.data) {
-      setStaff(response.data);
+      setStaff(response.data.staff || []);
     }
   };
 
